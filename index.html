@@ -1,125 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ca">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Investment and Bond Calculator</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interessos, pas a pas</title>
+<meta name="description" content="Calcula un estalvi, un préstec o el futur d'una hipoteca variable i mira com surt cada xifra. Gratis, sense registre i sense enviar cap dada.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.frankfurter.dev; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBFCFE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#173A32" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://juanki9898.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Interessos, pas a pas">
+<meta property="og:description" content="Estalvi, préstecs i hipoteques variables, amb cada càlcul explicat.">
+<meta property="og:url" content="https://juanki9898.github.io/">
+<meta property="og:image" content="https://juanki9898.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/stix-two-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/theme.js"></script>
+<script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
-    <h1>Investment, Bond Calculator and Interest Simulator</h1>
-    <form action="/calculate" method="POST">
-        <h2>Select Investment Type</h2>
-        <label>
-            <input type="radio" name="investment_type" value="investment" required>
-            Investment
-        </label>
-        <label>
-            <input type="radio" name="investment_type" value="bond" required>
-            Bond
-        </label>
-        <label>
-            <input type="radio" name="investment_type" value="simulation" required>
-            Simulation
-        </label>
-        <div id="investment_fields">
-            <h3>Investment Details</h3>
-            <label for="deposit_amount">Deposit Amount (€):</label>
-            <input type="number" step="0.01" name="deposit_amount" id="deposit_amount">
-            <label for="interest_rate">Interest Rate (%):</label>
-            <input type="number" step="0.001" name="interest_rate" id="interest_rate">
-            <label for="duration_total">Duration (years):</label>
-            <input type="number" name="duration_total" id="duration_total">
-            <label>Interest Type:</label>
-            <label>
-                <input type="radio" name="interest_type" value="simple" required>
-                Simple
-            </label>
-            <label>
-                <input type="radio" name="interest_type" value="compound" required>
-                Compound
-            </label>
-        </div>
-        <div id="bond_fields">
-            <h3>Bond Details</h3>
-            <label for="house_value">House Value (€):</label>
-            <input type="number" step="0.01" name="house_value" id="house_value">
-            <label for="interest_rate">Interest Rate (%):</label>
-            <input type="number" step="0.001" name="interest_rate" id="interest_rate">
-            <label for="months_total">Duration (months):</label>
-            <input type="number" name="months_total" id="months_total">
-        </div>
-        <div id="simulation_fields">
-            <h3>Simulation Details</h3>
-            <label for="months_total">Duration (months):</label>
-            <input type="number" name="months_total" id="months_total">
-        </div>
-	<div>
-            <button id="convert" style="display: none;" onclick="convertCurrency()">Convert Prices to USD</button>
-            <p id="exchange-rate" style="display: none;"></p>
-        </div>
-        <button type="submit">Calculate</button>
-    </form>
+<a class="skip" href="#main" data-t="skip">Salta al contingut</a>
+<header class="top">
+  <p class="site-name" data-t="site">Interessos, pas a pas</p>
+  <div class="prefs">
+    <div class="langs" role="group" aria-label="Idioma" id="langs">
+      <button type="button" data-lang="ca" lang="ca" aria-label="CA, català">CA</button>
+      <button type="button" data-lang="es" lang="es" aria-label="ES, castellano">ES</button>
+      <button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button>
+    </div>
+    <button type="button" class="plain" id="theme" data-t="board">Pissarra</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <nav class="tabs" id="tabs" aria-label="Calculadores">
+    <a href="#estalvi" data-t="tab_saving">Estalviar</a>
+    <a href="#prestec" data-t="tab_loan">Demanar un préstec</a>
+    <a href="#variable" data-t="tab_variable">Hipoteca variable</a>
+  </nav>
+  <noscript><p class="notice">Aquesta calculadora necessita JavaScript per fer els comptes. / Esta calculadora necesita JavaScript para hacer las cuentas. / This calculator needs JavaScript to work.</p></noscript>
+  <article id="tool"></article>
+</main>
+<section class="sibling" aria-labelledby="sib-h">
+  <h2 id="sib-h" data-t="sib_title">També en aquest web: Missatges secrets</h2>
+  <p data-t="sib_text">Setze màquines per xifrar i desxifrar missatges, de l'escítala a Enigma. Per a l'escola i per a tothom qui tingui curiositat.</p>
+  <p><a class="go" href="missatges-secrets/" data-t="sib_link">Obre Missatges secrets</a></p>
+</section>
+<footer class="foot">
+  <p data-t="foot_edu">Eina educativa. No és assessorament financer: abans de signar res, contrasta-ho amb l'oferta vinculant.</p>
+  <p data-t="foot_privacy">Els comptes es fan al teu navegador. El web no fa servir galetes ni envia les teves xifres enlloc.</p>
+  <p><span data-t="foot_code">Codi lliure amb llicència MIT:</span> <a href="https://github.com/juanki9898/juanki9898.github.io" rel="noopener">github.com/juanki9898</a></p>
+</footer>
+<div class="sr-only" role="status" id="live"></div>
 </body>
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const investmentFields = document.getElementById('investment_fields');
-        const bondFields = document.getElementById('bond_fields');
-        const simulationFields = document.getElementById('simulation_fields');
-        const investmentTypeInputs = document.querySelectorAll('input[name="investment_type"]');
-
-        investmentFields.style.display = 'none';
-        bondFields.style.display = 'none';
-        simulationFields.style.display = 'none';
-
-        investmentTypeInputs.forEach(input => {
-            input.addEventListener('change', () => {
-                if (input.value === 'investment') {
-                    investmentFields.style.display = 'block';
-                    bondFields.style.display = 'none';
-                    simulationFields.style.display = 'none';
-                } else if (input.value === 'bond') {
-                    investmentFields.style.display = 'none';
-                    bondFields.style.display = 'block';
-                    simulationFields.style.display = 'none';
-                } else if (input.value === 'simulation') {
-                    investmentFields.style.display = 'none';
-                    bondFields.style.display = 'none';
-                    simulationFields.style.display = 'block';
-                }
-            });
-        });
-    });
-        let exchangeRate = 0;
-        let isConverted = false;
-        async function getExchangeRate() {
-            const response = await fetch('/get_exchange_rate');
-            const data = await response.json();
-            exchangeRate = data.exchange_rate;
-            document.getElementById('exchange-rate').innerHTML = `Current EUR/USD Exchange Rate: ${exchangeRate}`;
-            document.getElementById('exchange-rate').style.display = 'block';
-        }
-
-        function convertCurrency() {
-            const resultDiv = document.getElementById('result');
-            const elements = resultDiv.getElementsByTagName('p');
-            for (let i = 0; i < elements.length; i++) {
-                const element = elements[i];
-                let value = parseFloat(element.innerText.match(/[\d\.]+/)[0]);
-                if (isConverted) {
-                    value = value / exchangeRate;
-                    element.innerHTML = element.innerHTML.replace(/€|USD/, '€').replace(/[\d\.]+/, value.toFixed(2));
-                } else {
-                    value = value * exchangeRate;
-                    element.innerHTML = element.innerHTML.replace(/€|USD/, 'USD').replace(/[\d\.]+/, value.toFixed(2));
-                }
-            }
-            isConverted = !isConverted;
-            document.getElementById('convert').innerText = isConverted ? 'Convert Prices to EUR' : 'Convert Prices to USD';
-        }
-
-        window.onload = function() {
-            getExchangeRate();
-        }
-</script>
 </html>
