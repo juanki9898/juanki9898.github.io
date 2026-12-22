@@ -74,13 +74,13 @@ button { cursor: pointer; }
 .errors { margin-top: 1rem; color: var(--error); font-weight: 600; }
 .answer { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule-strong); }
 .answer .result { font-family: var(--book); font-size: clamp(1.4rem, 1.1rem + 1.3vw, 1.875rem); line-height: 1.4; }
-.answer .result { overflow-wrap: anywhere; }
+.answer .result, .answer .also, .readout { overflow-wrap: anywhere; }
 .answer .also { margin-top: .75rem; max-width: 60ch; }
 .answer .also + .also { margin-top: .4rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 1rem; }
 .stale-note { margin-top: .5rem; font-weight: 600; }
 .answer.stale .result, .answer.stale .also { color: var(--pencil); font-style: italic; }
-.figure.stale { filter: grayscale(1); }
+.figure.stale { filter: saturate(.4); }
 
 .figure { min-width: 0; }
 .legend { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; padding: 0; margin-bottom: .75rem; font-size: .9375rem; }

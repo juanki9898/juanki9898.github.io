@@ -1,4 +1,4 @@
-MISSATGES SECRETS 2.0.0 — versió instal·lable (Android i iPhone)
+MISSATGES SECRETS 2.1.0 — versió instal·lable (Android i iPhone)
 
 1. Puja tota aquesta carpeta a qualsevol web amb https (GitHub Pages, Netlify o el servidor de l'escola).
 2. Obre l'adreça al mòbil:
